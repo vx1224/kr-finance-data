@@ -16,6 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -24,6 +25,7 @@ BASE = "https://ecos.bok.or.kr/api"
 START_DATE = "20000101"   # 처음 수집할 때 시작일
 OVERLAP_DAYS = 14         # 증분 수집 시 겹쳐서 다시 받는 기간(수정치 반영용)
 PAGE = 10000
+KST = dt.timezone(dt.timedelta(hours=9))  # 한국은 서머타임이 없어 고정 +09:00
 
 
 def get_json(url: str) -> dict:
@@ -81,6 +83,17 @@ def start_for(existing: dict[str, str]) -> str:
     return (last - dt.timedelta(days=OVERLAP_DAYS)).strftime("%Y%m%d")
 
 
+def updated_times() -> dict[str, str]:
+    """업데이트 시각을 한국 시간과 미국 동부 시간(서머타임 반영)으로 돌려줍니다."""
+    now = dt.datetime.now(dt.timezone.utc)
+    out = {"updated": now.astimezone(KST).isoformat(timespec="seconds")}
+    try:
+        out["updated_us_eastern"] = now.astimezone(ZoneInfo("America/New_York")).isoformat(timespec="seconds")
+    except ZoneInfoNotFoundError:  # tzdata가 없는 윈도우 파이썬에서는 한국 시간만 적습니다
+        pass
+    return out
+
+
 def list_items(api_key: str, stat_code: str) -> None:
     data = get_json(ecos_url(api_key, "StatisticItemList", 1, 2000, stat_code))
     for r in data.get("StatisticItemList", {}).get("row", []):
@@ -126,7 +139,7 @@ def main() -> int:
         print("받은 데이터가 없어 latest.json을 갱신하지 않습니다.", file=sys.stderr)
         return 1
     (DATA / "latest.json").write_text(
-        json.dumps({"updated": dt.datetime.now().isoformat(timespec="seconds"), "series": latest},
+        json.dumps({**updated_times(), "series": latest},
                    ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
     print(f"완료: {len(latest)}개 시리즈, 실패 {failed}개")
