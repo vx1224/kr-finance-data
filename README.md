@@ -1,5 +1,7 @@
 # kr-finance-data
 
+한국어 | [English](README.en.md)
+
 한국 증시 상장 종목 목록과 금리·환율을 **설치 없이 바로 받아 쓸 수 있는 CSV**로 모아 둔 저장소입니다.
 평일 장 마감 후(17:30 KST) GitHub Actions가 자동으로 업데이트합니다.
 
