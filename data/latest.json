@@ -1,36 +1,36 @@
 {
-  "updated": "2026-12-07T12:14:35+09:00",
-  "updated_us_eastern": "2026-12-06T22:14:35-05:00",
+  "updated": "2026-12-07T18:53:06+09:00",
+  "updated_us_eastern": "2026-12-07T04:53:06-05:00",
   "series": {
     "base_rate": {
       "name": "한국은행 기준금리",
       "group": "rates",
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "value": "3.25"
     },
     "cd_91d": {
       "name": "CD(91일)",
       "group": "rates",
-      "date": "2026-12-04",
+      "date": "2026-12-07",
       "value": "3.41"
     },
     "ktb_3y": {
       "name": "국고채(3년)",
       "group": "rates",
-      "date": "2026-12-04",
-      "value": "3.741"
+      "date": "2026-12-07",
+      "value": "3.704"
     },
     "ktb_10y": {
       "name": "국고채(10년)",
       "group": "rates",
-      "date": "2026-12-04",
-      "value": "3.929"
+      "date": "2026-12-07",
+      "value": "3.878"
     },
     "corp_aa_3y": {
       "name": "회사채(3년, AA-)",
       "group": "rates",
-      "date": "2026-12-04",
-      "value": "4.405"
+      "date": "2026-12-07",
+      "value": "4.379"
     },
     "usd_krw": {
       "name": "원/미국달러",
