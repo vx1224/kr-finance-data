@@ -1,0 +1,15 @@
+{
+  "_설명": "ECOS(한국은행 경제통계시스템) 수집 대상. stat_code/item_code가 맞는지는 `python scripts/fetch_ecos.py --list 817Y002` 로 확인할 수 있습니다.",
+  "rates": [
+    {"id": "base_rate",  "name": "한국은행 기준금리",   "stat_code": "722Y001", "cycle": "D", "item_code": "0101000"},
+    {"id": "cd_91d",     "name": "CD(91일)",          "stat_code": "817Y002", "cycle": "D", "item_code": "010502000"},
+    {"id": "ktb_3y",     "name": "국고채(3년)",        "stat_code": "817Y002", "cycle": "D", "item_code": "010200000"},
+    {"id": "ktb_10y",    "name": "국고채(10년)",       "stat_code": "817Y002", "cycle": "D", "item_code": "010210000"},
+    {"id": "corp_aa_3y", "name": "회사채(3년, AA-)",   "stat_code": "817Y002", "cycle": "D", "item_code": "010300000"}
+  ],
+  "fx": [
+    {"id": "usd_krw",    "name": "원/미국달러",         "stat_code": "731Y001", "cycle": "D", "item_code": "0000001"},
+    {"id": "jpy100_krw", "name": "원/일본엔(100엔)",    "stat_code": "731Y001", "cycle": "D", "item_code": "0000002"},
+    {"id": "eur_krw",    "name": "원/유로",            "stat_code": "731Y001", "cycle": "D", "item_code": "0000003"}
+  ]
+}
