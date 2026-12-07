@@ -1,0 +1,53 @@
+{
+  "updated": "2026-12-07T03:07:59",
+  "series": {
+    "base_rate": {
+      "name": "한국은행 기준금리",
+      "group": "rates",
+      "date": "2026-12-04",
+      "value": "3.25"
+    },
+    "cd_91d": {
+      "name": "CD(91일)",
+      "group": "rates",
+      "date": "2026-12-04",
+      "value": "3.41"
+    },
+    "ktb_3y": {
+      "name": "국고채(3년)",
+      "group": "rates",
+      "date": "2026-12-04",
+      "value": "3.741"
+    },
+    "ktb_10y": {
+      "name": "국고채(10년)",
+      "group": "rates",
+      "date": "2026-12-04",
+      "value": "3.929"
+    },
+    "corp_aa_3y": {
+      "name": "회사채(3년, AA-)",
+      "group": "rates",
+      "date": "2026-12-04",
+      "value": "4.405"
+    },
+    "usd_krw": {
+      "name": "원/미국달러",
+      "group": "fx",
+      "date": "2026-12-07",
+      "value": "1317.3"
+    },
+    "jpy100_krw": {
+      "name": "원/일본엔(100엔)",
+      "group": "fx",
+      "date": "2026-12-07",
+      "value": "819.7"
+    },
+    "eur_krw": {
+      "name": "원/유로",
+      "group": "fx",
+      "date": "2026-12-07",
+      "value": "1425.78"
+    }
+  }
+}
