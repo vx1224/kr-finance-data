@@ -1,54 +1,54 @@
 {
-  "updated": "2026-12-09T19:20:49+09:00",
-  "updated_us_eastern": "2026-12-09T05:20:49-05:00",
+  "updated": "2026-12-10T19:25:38+09:00",
+  "updated_us_eastern": "2026-12-10T05:25:38-05:00",
   "series": {
     "base_rate": {
       "name": "한국은행 기준금리",
       "group": "rates",
-      "date": "2026-12-07",
+      "date": "2026-12-08",
       "value": "3.25"
     },
     "cd_91d": {
       "name": "CD(91일)",
       "group": "rates",
-      "date": "2026-12-09",
-      "value": "3.41"
+      "date": "2026-12-10",
+      "value": "3.42"
     },
     "ktb_3y": {
       "name": "국고채(3년)",
       "group": "rates",
-      "date": "2026-12-09",
-      "value": "3.64"
+      "date": "2026-12-10",
+      "value": "3.628"
     },
     "ktb_10y": {
       "name": "국고채(10년)",
       "group": "rates",
-      "date": "2026-12-09",
-      "value": "3.776"
+      "date": "2026-12-10",
+      "value": "3.73"
     },
     "corp_aa_3y": {
       "name": "회사채(3년, AA-)",
       "group": "rates",
-      "date": "2026-12-09",
-      "value": "4.314"
+      "date": "2026-12-10",
+      "value": "4.313"
     },
     "usd_krw": {
       "name": "원/미국달러",
       "group": "fx",
-      "date": "2026-12-09",
-      "value": "1316.8"
+      "date": "2026-12-10",
+      "value": "1320"
     },
     "jpy100_krw": {
       "name": "원/일본엔(100엔)",
       "group": "fx",
-      "date": "2026-12-09",
-      "value": "819.13"
+      "date": "2026-12-10",
+      "value": "819.44"
     },
     "eur_krw": {
       "name": "원/유로",
       "group": "fx",
-      "date": "2026-12-09",
-      "value": "1430.37"
+      "date": "2026-12-10",
+      "value": "1437.48"
     }
   }
 }
