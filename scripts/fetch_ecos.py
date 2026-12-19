@@ -126,8 +126,9 @@ def main() -> int:
             except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
                 print(f"  ! {s['id']}: {e}", file=sys.stderr)
                 new = []
-            if not new and not existing:
+            if not new:  # 최근 14일을 겹쳐 받으므로 0건이면 실패 (ECOS 오류는 예외 없이 빈 값으로 온다)
                 failed += 1
+            if not new and not existing:
                 continue
             existing.update(dict(new))
             write_csv(path, existing)
@@ -143,7 +144,7 @@ def main() -> int:
                    ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
     print(f"완료: {len(latest)}개 시리즈, 실패 {failed}개")
-    return 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

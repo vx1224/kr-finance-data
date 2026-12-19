@@ -103,7 +103,7 @@ def main() -> int:
         write(OUT / f"{market}.csv", rows, fields)
         everything += [{"market": market, **r} for r in rows]
         print(f"  {market:<7} {len(rows):>5}개 종목")
-    if not everything:
+    if {x["market"] for x in everything} != set(MARKETS):  # 한 시장이라도 빠지면 all.csv 는 이전 것을 유지
         return 1
     write(OUT / "all.csv", sorted(everything, key=lambda x: x["code"]), ["market"] + fields)
     print(f"완료: 총 {len(everything)}개 종목")
