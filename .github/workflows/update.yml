@@ -18,8 +18,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      # KIND가 잠깐 403으로 거부할 때가 있어(2027-01-02) 5분 간격으로 세 번까지 시도합니다
       - name: 종목 목록 받기
-        run: python scripts/fetch_stocks.py
+        run: |
+          for wait in 300 300 0; do
+            python scripts/fetch_stocks.py && exit 0
+            sleep $wait
+          done
+          exit 1
 
       # 앞 단계가 실패해도 받은 데이터는 저장하고, 실행은 실패로 표시해 알 수 있게 합니다
       - name: 금리·환율 받기
